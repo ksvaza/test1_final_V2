@@ -18,9 +18,9 @@ import (
 	"test1_final_V2/internal/sensor"
 )
 
-// Default matches the MySQL from docker-compose.yml (host port 3308). parseTime=true
+// Default is the shared class MySQL server (database jacobsDB). parseTime=true
 // is required so TIMESTAMP columns scan into time.Time.
-const defaultDSN = "root:root@tcp(localhost:3308)/mydb?parseTime=true"
+const defaultDSN = "root:root@tcp(10.152.33.88:3307)/jacobsDB?parseTime=true"
 
 func main() {
 	if err := run(); err != nil {

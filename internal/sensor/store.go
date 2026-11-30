@@ -51,8 +51,12 @@ func (s *Store) Insert(ctx context.Context, data map[string]float64) (int64, err
 	}
 	defer tx.Rollback() // no-op after a successful Commit
 
+	// The timestamp comes from the app's clock, not MySQL's CURRENT_TIMESTAMP:
+	// the shared class DB server's clock has been observed to be days off.
+	now := time.Now().UTC().Truncate(time.Second)
+
 	stmt, err := tx.PrepareContext(ctx,
-		"INSERT INTO sensoru_dati (sensora_nosaukums, merijums) VALUES (?, ?)")
+		"INSERT INTO sensoru_dati (sensora_nosaukums, merijums, datums) VALUES (?, ?, ?)")
 	if err != nil {
 		return 0, fmt.Errorf("prepare insert: %w", err)
 	}
@@ -67,7 +71,7 @@ func (s *Store) Insert(ctx context.Context, data map[string]float64) (int64, err
 
 	var n int64
 	for _, name := range names {
-		if _, err := stmt.ExecContext(ctx, name, data[name]); err != nil {
+		if _, err := stmt.ExecContext(ctx, name, data[name], now); err != nil {
 			return 0, fmt.Errorf("insert %q: %w", name, err)
 		}
 		n++

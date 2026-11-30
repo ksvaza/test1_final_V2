@@ -1,6 +1,33 @@
 services:
+  app:
+    build: .
+    # Or use the image built by GitHub Actions:
+    # image: ghcr.io/ksvaza/test1_final_v2:main
+    container_name: go-sensor-app
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      # Existing MySQL server. For the local container below use:
+      # root:root@tcp(datubaze2:3306)/mydb?parseTime=true
+      DB_DSN: root:root@tcp(10.152.33.88:3307)/jacobsDB?parseTime=true
+
+  grafana:
+    image: grafana/grafana:13.1-slim
+    container_name: grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      # Data source (MySQL jacobsDB) and the "Sensoru dati" dashboard are set up automatically.
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/etc/grafana/dashboards:ro
+
+  # Optional local MySQL, started only with: docker compose --profile local-db up
   datubaze2:
     image: mysql:8.0
+    profiles: ["local-db"]
     restart: unless-stopped
     container_name: datubazes_serveris2
     ports:
@@ -11,18 +38,6 @@ services:
     volumes:
       - mysql_dati2:/var/lib/mysql
 
-  app:
-    build: .
-    # Or use the image built by GitHub Actions:
-    # image: ghcr.io/<github username>/<repo-name>:main
-    container_name: go-sensor-app
-    restart: unless-stopped
-    depends_on:
-      - datubaze2
-    ports:
-      - "5000:5000"
-    environment:
-      DB_DSN: root:root@tcp(datubaze2:3306)/mydb?parseTime=true
-
 volumes:
   mysql_dati2:
+  grafana-storage:

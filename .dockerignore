@@ -4,3 +4,4 @@ plans
 *.md
 docker-compose.yml
 /test1_final_V2
+grafana

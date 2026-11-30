@@ -1,0 +1,77 @@
+{
+  "uid": "sensoru-dati",
+  "title": "Sensoru dati",
+  "tags": ["sensors"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": { "from": "now-24h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "sensor",
+        "label": "Sensors",
+        "type": "query",
+        "datasource": { "type": "mysql", "uid": "sensor-mysql" },
+        "query": "SELECT DISTINCT sensora_nosaukums FROM sensoru_dati ORDER BY 1",
+        "definition": "SELECT DISTINCT sensora_nosaukums FROM sensoru_dati ORDER BY 1",
+        "refresh": 2,
+        "multi": true,
+        "includeAll": true,
+        "current": { "selected": true, "text": ["All"], "value": ["$__all"] }
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "Pēdējais mērījums",
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 5 },
+      "datasource": { "type": "mysql", "uid": "sensor-mysql" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "mysql", "uid": "sensor-mysql" },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT d.sensora_nosaukums AS sensors, d.merijums\nFROM sensoru_dati d\nJOIN (\n  SELECT sensora_nosaukums, MAX(id) AS id\n  FROM sensoru_dati\n  WHERE sensora_nosaukums IN (${sensor:sqlstring})\n  GROUP BY sensora_nosaukums\n) last ON last.id = d.id\nORDER BY d.sensora_nosaukums"
+        }
+      ],
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": true },
+        "textMode": "value_and_name",
+        "colorMode": "none",
+        "graphMode": "none"
+      },
+      "fieldConfig": { "defaults": { "decimals": 2 }, "overrides": [] }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "$sensor",
+      "repeat": "sensor",
+      "repeatDirection": "h",
+      "maxPerRow": 3,
+      "gridPos": { "x": 0, "y": 5, "w": 8, "h": 9 },
+      "datasource": { "type": "mysql", "uid": "sensor-mysql" },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "mysql", "uid": "sensor-mysql" },
+          "editorMode": "code",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT datums AS time, merijums AS '$sensor'\nFROM sensoru_dati\nWHERE $__timeFilter(datums)\n  AND sensora_nosaukums = '$sensor'\nORDER BY datums"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "showPoints": "auto", "spanNulls": true } },
+        "overrides": []
+      },
+      "options": { "legend": { "showLegend": false }, "tooltip": { "mode": "single" } }
+    }
+  ]
+}
