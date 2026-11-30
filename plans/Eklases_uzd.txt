@@ -1,0 +1,68 @@
+Ieraksti žurnālā
+Otrdiena, 24. nov. (8. stunda)
+
+Tēma
+
+Apgūst tīmekļa servera piekļuves punkta izstrādi datu atlasīšanai
+Otrdiena, 24. nov. (9. stunda)
+
+Tēma
+
+Apgūst tīmekļa servera piekļuves punkta izstrādi datu atlasīšanai
+Pirmdiena, 23. nov. (7. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri (kā docker konteineri) un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+Pirmdiena, 23. nov. (8. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri (kā docker konteineri) un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+Pirmdiena, 23. nov. (9. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri (kā docker konteineri) un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+Pirmdiena, 16. nov. (7. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+
+repozitorijs (https://github.com/ArtuursK/flask-demo-12-2026)
+Pirmdiena, 16. nov. (8. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+Pirmdiena, 16. nov. (9. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai. Spēj izveidot tīmekļa serveri un nolasīt sensoru mērījumus, kā arī saglabāt tos relāciju datubāzē.
+Otrdiena, 10. nov. (8. stunda)
+
+Tēma
+
+Apgūst kā risināt problēmas ar datortīklu
+Otrdiena, 10. nov. (9. stunda)
+
+Tēma
+
+Apgūst kā risināt problēmas ar datortīklu
+Pirmdiena, 9. nov. (7. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai.
+Pirmdiena, 9. nov. (8. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai.
+Pirmdiena, 9. nov. (9. stunda)
+
+Tēma
+
+Apgūst api izstrādes pamatus sensoru datu iegūšanai.

@@ -1,0 +1,28 @@
+services:
+  datubaze2:
+    image: mysql:8.0
+    restart: unless-stopped
+    container_name: datubazes_serveris2
+    ports:
+      - 3308:3306
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: mydb
+    volumes:
+      - mysql_dati2:/var/lib/mysql
+
+  app:
+    build: .
+    # Or use the image built by GitHub Actions:
+    # image: ghcr.io/<github username>/<repo-name>:main
+    container_name: go-sensor-app
+    restart: unless-stopped
+    depends_on:
+      - datubaze2
+    ports:
+      - "5000:5000"
+    environment:
+      DB_DSN: root:root@tcp(datubaze2:3306)/mydb?parseTime=true
+
+volumes:
+  mysql_dati2:
